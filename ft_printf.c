@@ -32,7 +32,7 @@ int	ft_printf(const char *format, ...)
 			else if (*format == 's')
 				count += ft_printstr(va_arg(ap, char *));
 			else if (*format == 'd' || *format == 'i')
-				count += ft_printnbr_base((long)va_arg(ap, int), "0123456789");
+				count += ft_printnbr_base((long long)va_arg(ap, int), "0123456789");
 			else if (*format == 'u')
 				count += ft_printnbr_unsigned(va_arg(ap, unsigned int));
 			else if (*format == 'x' || *format == 'X')

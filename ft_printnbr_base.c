@@ -6,7 +6,7 @@
 /*   By: eldsahag <eldsahag@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:25:05 by eldsahag          #+#    #+#             */
-/*   Updated: 2026/12/01 15:01:07 by eldsahag         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:12:31 by eldsahag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int is_base_valid(char *base)
 	return (i);
 }
 
-static int base_converter(long lnbr, char *base, int lenbase)
+static int base_converter(long long lnbr, char *base, int lenbase)
 {
 	int	count;
 
@@ -48,10 +48,10 @@ static int base_converter(long lnbr, char *base, int lenbase)
 	return (count);
 }
 
-int ft_printnbr_base(long nbr, char *base)
+int ft_printnbr_base(long long nbr, char *base)
 {
 	int		lenbase;
-	long	lnbr;
+	long long	lnbr;
 	int count;
 
 	count = 0;	

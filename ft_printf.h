@@ -19,7 +19,7 @@
 
 int	ft_printchar(int c);
 int	ft_printstr(char *str);
-int ft_printnbr_base(long nbr, char *base);
+int ft_printnbr_base(long long nbr, char *base);
 int ft_printnbr_unsigned(unsigned int n);
 int	ft_printaddress(void *ptr);
 int	ft_printf(const char *format, ...);
