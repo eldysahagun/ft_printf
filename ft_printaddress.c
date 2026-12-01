@@ -14,11 +14,13 @@
 
 int	ft_printaddress(void *ptr)
 {
-	long	addr;
+	long long	addr;
 	int				count;
 
 	count = 0;	
-	addr = (long)ptr;
+	addr = (long long)ptr;
+	if(!addr)
+		return (ft_printstr("(nil)"));
 	count += ft_printstr("0x");
 	count += ft_printnbr_base(addr, "0123456789abcdef");
 	return (count);
