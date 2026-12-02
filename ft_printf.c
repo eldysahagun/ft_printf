@@ -6,50 +6,71 @@
 /*   By: eldsahag <eldsahag@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:32 by eldsahag          #+#    #+#             */
-/*   Updated: 2026/12/02 12:07:24 by eldsahag         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:30:54 by eldsahag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include  "ft_printf.h"
+#include "ft_printf.h"
 
-int	ft_printf(const char *format, ...)
+static int	printer(const char type, va_list ap)
 {
-    va_list	ap;
-	int	count;
+	if (type == 'c')
+		return (ft_printchar(va_arg(ap, int)));
+	else if (type == 's')
+		return (ft_printstr(va_arg(ap, char *)));
+	else if (type == 'd' || type == 'i')
+		return (ft_print_number(va_arg(ap, int)));
+	else if (type == 'u')
+		return (ft_print_base(va_arg(ap, unsigned int), "0123456789", 10));
+	else if (type == 'x')
+		return (ft_print_base(va_arg(ap, unsigned int),
+				"0123456789abcdef", 16));
+	else if (type == 'X')
+		return (ft_print_base(va_arg(ap, unsigned int),
+				"0123456789ABCDEF", 16));
+	else if (type == 'p')
+		return (ft_print_address(va_arg(ap, void *)));
+	else if (type == '%')
+		return (ft_printchar('%'));
+	return (-1);
+}
 
-	if (!format)
-		return (-1);
-	va_start(ap, format);
+static int	handle_format(const char *format, va_list ap)
+{
+	int	count;
+	int	check;
+
 	count = 0;
 	while (*format)
 	{
 		if (*format == '%')
 		{
 			format++;
-			if (*format == 'c')
-				count += ft_printchar(va_arg(ap, int));
-			else if (*format == 's')
-				count += ft_printstr(va_arg(ap, char *));
-			else if (*format == 'd' || *format == 'i')
-				count += ft_print_number(va_arg(ap, int), "0123456789");
-			else if (*format == 'u')
-				count += ft_print_base(va_arg(ap, unsigned int),"0123456789",10);
-			else if (*format == 'x' || *format == 'X')
-			{
-				if (*format == 'x')
-					count += ft_print_base(va_arg(ap, unsigned int), "0123456789abcdef",16);
-				else
-					count += ft_print_base(va_arg(ap, unsigned int), "0123456789ABCDEF",16);
-			}
-			else if (*format == 'p')
-				count += ft_printaddress(va_arg(ap, void *));
-			else if (*format == '%')
-				count += ft_printchar('%');	
+			check = printer(*format, ap);
+			if (check == -1)
+				return (-1);
+			count += check;
 		}
 		else
-			count += ft_printchar(*format);
+		{
+			if (ft_printchar(*format) == -1)
+				return (-1);
+			count++;
+		}
 		format++;
 	}
+	return (count);
+}
+
+int	ft_printf(const char *format, ...)
+{
+	va_list	ap;
+	int		count;
+
+	if (!format)
+		return (-1);
+	va_start(ap, format);
+	count = handle_format(format, ap);
 	va_end(ap);
 	return (count);
 }

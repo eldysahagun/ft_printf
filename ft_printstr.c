@@ -15,10 +15,18 @@
 int	ft_printstr(char *str)
 {
 	int	count;
+	int	check;
+
+	if (!str)
+		return (ft_printstr("(null)"));
 	count = 0;
+	check = 0;
 	while (str[count] != '\0')
 	{
-		count += ft_printchar(str[count]);
+		check = ft_printchar(str[count]);
+		if (check == -1)
+			return (-1);
+		count += check;
 	}
 	return (count);
 }

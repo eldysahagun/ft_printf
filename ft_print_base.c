@@ -13,12 +13,24 @@
 #include "ft_printf.h"
 
 /*Universal unsigned converter (handles %u, %x, %X, %p, and positive %d/%i)*/
-int ft_print_base(unsigned long long n, char *base, unsigned int base_len)
+
+int	ft_print_base(unsigned long long n, char *base, unsigned int base_len)
 {
-	int len;
+	int	len;
+	int	check;
+
 	len = 0;
+	check = 0;
 	if (n >= base_len)
-		len += ft_print_base(n / base_len, base, base_len);
-	len += write(1, &base[n % base_len], 1);
+	{
+		check = ft_print_base(n / base_len, base, base_len);
+		if (check == -1)
+			return (-1);
+		len += check;
+	}
+	check = ft_printchar(base[n % base_len]);
+	if (check == -1)
+		return (-1);
+	len += check;
 	return (len);
 }

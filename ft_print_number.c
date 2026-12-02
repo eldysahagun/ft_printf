@@ -14,18 +14,25 @@
 
 /*for signed %d and %i*/
 
-int ft_print_number(int n)
+int	ft_print_number(int n)
 {
-	int len;
-	long long nb;
+	int			len;
+	long long	nb;
+	int			check;
 
 	len = 0;
 	nb = n;
 	if (nb < 0)
 	{
-		len += write(1, "-", 1);
+		check = ft_printchar('-');
+		if (check == -1)
+			return (-1);
+		len += check;
 		nb = -nb;
 	}
-	len += ft_print_base((unsigned long long)nb, "0123456789", 10);
+	check = ft_print_base((unsigned long long)nb, "0123456789", 10);
+	if (check == -1)
+		return (-1);
+	len += check;
 	return (len);
-} 
+}
