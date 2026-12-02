@@ -17,9 +17,9 @@ CFLAGS = -Wall -Wextra -Werror
 SRCS =  ft_printf.c \
 	ft_printchar.c \
 	ft_printstr.c \
-	ft_printnbr_base.c \
-	ft_printnbr_unsigned.c \
-	ft_printaddress.c
+	ft_print_base.c \
+	ft_print_number.c \
+	ft_print_address.c
 	
 OBJS = $(SRCS:.c=.o)
 

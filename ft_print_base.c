@@ -1,27 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printaddress.c                                  :+:      :+:    :+:   */
+/*   ft_print_base.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eldsahag <eldsahag@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 13:37:36 by eldsahag          #+#    #+#             */
-/*   Updated: 2026/12/01 15:02:27 by eldsahag         ###   ########.fr       */
+/*   Created: 2026/12/02 11:49:39 by eldsahag          #+#    #+#             */
+/*   Updated: 2026/12/02 12:04:25 by eldsahag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_printaddress(void *ptr)
+/*Universal unsigned converter (handles %u, %x, %X, %p, and positive %d/%i)*/
+int ft_print_base(unsigned long long n, char *base, unsigned int base_len)
 {
-	long long	addr;
-	int				count;
-
-	count = 0;	
-	addr = (long long)ptr;
-	if(!addr)
-		return (ft_printstr("(nil)"));
-	count += ft_printstr("0x");
-	count += ft_printnbr_base(addr, "0123456789abcdef");
-	return (count);
+	int len;
+	len = 0;
+	if (n >= base_len)
+		len += ft_print_base(n / base_len, base, base_len);
+	len += write(1, &base[n % base_len], 1);
+	return (len);
 }

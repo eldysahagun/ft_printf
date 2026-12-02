@@ -6,7 +6,7 @@
 /*   By: eldsahag <eldsahag@student.42firenze.it    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:29:32 by eldsahag          #+#    #+#             */
-/*   Updated: 2026/12/01 17:18:04 by eldsahag         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:07:24 by eldsahag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,19 +28,18 @@ int	ft_printf(const char *format, ...)
 			format++;
 			if (*format == 'c')
 				count += ft_printchar(va_arg(ap, int));
-			
 			else if (*format == 's')
 				count += ft_printstr(va_arg(ap, char *));
 			else if (*format == 'd' || *format == 'i')
-				count += ft_printnbr_base((long long)va_arg(ap, int), "0123456789");
+				count += ft_print_number(va_arg(ap, int), "0123456789");
 			else if (*format == 'u')
-				count += ft_printnbr_unsigned(va_arg(ap, unsigned int));
+				count += ft_print_base(va_arg(ap, unsigned int),"0123456789",10);
 			else if (*format == 'x' || *format == 'X')
 			{
 				if (*format == 'x')
-					count += ft_printnbr_base(va_arg(ap, unsigned int), "0123456789abcdef");
+					count += ft_print_base(va_arg(ap, unsigned int), "0123456789abcdef",16);
 				else
-					count += ft_printnbr_base(va_arg(ap, unsigned int), "0123456789ABCDEF");
+					count += ft_print_base(va_arg(ap, unsigned int), "0123456789ABCDEF",16);
 			}
 			else if (*format == 'p')
 				count += ft_printaddress(va_arg(ap, void *));
